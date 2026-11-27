@@ -4,23 +4,18 @@ import Tarefa from './Tarefa';
 
 function ListaDeTarefas() {
   const { state } = useContext(TarefasContext);
-  const { tarefas, filtro } = state;
 
-  const lista = tarefas.filter(t => {
-    if (filtro === 'concluidas') return t.concluida;
-    if (filtro === 'pendentes') return !t.concluida;
+  const lista = state.tarefas.filter(t => {
+    if (state.filtro === 'concluidas') return t.concluida;
+    if (state.filtro === 'pendentes') return !t.concluida;
     return true;
   });
 
-  if (lista.length === 0) {
-    return <p className="vazio">Nenhuma tarefa por aqui.</p>;
-  }
+  if (lista.length === 0) return <p>Nenhuma tarefa.</p>;
 
   return (
-    <ul className="lista">
-      {lista.map(tarefa => (
-        <Tarefa key={tarefa.id} tarefa={tarefa} />
-      ))}
+    <ul>
+      {lista.map(t => <Tarefa key={t.id} tarefa={t} />)}
     </ul>
   );
 }
